@@ -122,6 +122,11 @@ static int populate_compress_plugin_ops(struct compress *compress, const char *n
 	token = strdup(name);
 	compr_name = strtok_r(token, ":", &token_saveptr);
 
+	if (compr_name == NULL) {
+		free(token);
+		return ret;
+	}
+
 	s = getenv("TINYCOMPRESS_PLUGIN_DIR");
 	if (s == NULL)
 		s = TINYCOMPRESS_PLUGIN_DIR;
