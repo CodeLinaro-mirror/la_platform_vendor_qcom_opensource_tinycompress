@@ -12,20 +12,44 @@ LT_INIT(disable-static)
 AC_ARG_ENABLE(fcplay,
   AS_HELP_STRING([--enable-fcplay], [enable the fcplay component]),
   [build_fcplay="$enableval"], [build_fcplay="no"])
+
+AM_CONDITIONAL([BUILD_FCPLAY], [test x$build_fcplay = xyes])
+
+if test "$build_fcplay" = "yes"; then
+  AC_DEFINE([BUILD_FCPLAY], "1", [Build Fcplay component])
+fi
+
 AC_ARG_ENABLE(pcm,
   AS_HELP_STRING([--enable-pcm], [enable PCM compress playback support(used for debugging)]),
   [enable_pcm="$enableval"], [enable_pcm="no"])
 
-AM_CONDITIONAL([BUILD_FCPLAY], [test x$build_fcplay = xyes])
 AM_CONDITIONAL([ENABLE_PCM], [test x$enable_pcm = xyes])
-
-#if test "$build_fcplay" = "yes"; then
-#  AC_DEFINE([BUILD_FCPLAY], "1", [Build Fcplay component])
-#fi
 
 if test "$enable_pcm" = "yes"; then
   AC_DEFINE([ENABLE_PCM], 1, [Enable PCM compress playback support (used for debugging)])
 fi
+
+AC_ARG_WITH([glib],
+      AC_HELP_STRING([--with-glib],
+         [enable glib, Build against glib. Use this when building for HLOS systems which use glib]))
+
+if (test "x${with_glib}" = "xyes"); then
+        PKG_CHECK_MODULES(GTHREAD, gthread-2.0 >= 2.16, dummy=yes,
+                                AC_MSG_ERROR(GThread >= 2.16 is required))
+        PKG_CHECK_MODULES(GLIB, glib-2.0 >= 2.16, dummy=yes,
+                                AC_MSG_ERROR(GLib >= 2.16 is required))
+        GLIB_CFLAGS="$GLIB_CFLAGS $GTHREAD_CFLAGS"
+        GLIB_LIBS="$GLIB_LIBS $GTHREAD_LIBS"
+
+        AC_SUBST(GLIB_CFLAGS)
+        AC_SUBST(GLIB_LIBS)
+fi
+
+AM_CONDITIONAL(USE_GLIB, test "x${with_glib}" = "xyes")
+
+AC_CHECK_FUNCS([strlcpy])
+AM_CONDITIONAL(USE_G_STR_FUNC,
+    [test "x${with_glib}" = "xyes" && ! test "x$ac_cv_func_strlcpy" = "xyes"])
 
 # Checks for programs.
 AC_PROG_CXX

@@ -2,6 +2,7 @@
 
 //Copyright (c) 2011-2012, Intel Corporation
 //Copyright (c) 2018-2019, Linaro Ltd
+//Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 
 #include <stdint.h>
 #include <linux/types.h>
@@ -52,7 +53,7 @@ static void usage(void)
 {
 	int i;
 
-	fprintf(stderr, "usage: cplay [OPTIONS] filename\n"
+	fprintf(stderr, "usage: fplay [OPTIONS] filename\n"
 		"-c\tcard number\n"
 		"-d\tdevice node\n"
 		"-I\tspecify codec ID (default is mp3)\n"
