@@ -263,7 +263,7 @@ static int compress_hw_get_tstamp(void *data,
 	return 0;
 }
 
-static int compress_hw_write(void *data, const void *buf, size_t size)
+static int compress_hw_write(void *data, const void *buf, unsigned int size)
 {
 	struct compress_hw_data *compress = (struct compress_hw_data *)data;
 	struct snd_compr_avail avail;
@@ -327,7 +327,7 @@ static int compress_hw_write(void *data, const void *buf, size_t size)
 	return total;
 }
 
-static int compress_hw_read(void *data, void *buf, size_t size)
+static int compress_hw_read(void *data, void *buf, unsigned int size)
 {
 	struct compress_hw_data *compress = (struct compress_hw_data *)data;
 	struct snd_compr_avail avail;
